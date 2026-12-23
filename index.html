@@ -775,9 +775,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Most Popular</span>
               </div>
               <p class="font-body text-body-md text-light-on-surface-variant">Complete floor, kitchen, parcel &amp; GST billing suite for active venues.</p>
-              <div class="flex items-baseline gap-1">
-                <span data-price-monthly="₹500" data-price-annual="₹5,899" class="plan-price font-headline text-display-lg-mobile text-light-primary tabular-nums">₹500</span>
-                <span data-period-monthly="/ outlet / mo" data-period-annual="/ outlet / yr" class="plan-period font-body text-body-sm text-light-on-surface-variant">/ outlet / mo</span>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-baseline gap-1">
+                  <span data-price-monthly="₹500" data-price-annual="₹5,899" class="plan-price font-headline text-display-lg-mobile text-light-primary tabular-nums">₹500</span>
+                  <span data-period-monthly="/ outlet / mo" data-period-annual="/ outlet / yr" class="plan-period font-body text-body-sm text-light-on-surface-variant">/ outlet / mo</span>
+                </div>
+                <p data-alt-monthly="Yearly offer: ₹5,899 / year" data-alt-annual="Monthly plan: ₹500 / month" class="plan-alt font-mono text-mono-sm text-light-tertiary tabular-nums">Yearly offer: ₹5,899 / year</p>
               </div>
               <ul class="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant font-body text-body-md text-light-on-surface">
                 <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">check</span><span>Everything in Starter QR</span></li>
@@ -1224,6 +1227,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       document.querySelectorAll('.plan-period').forEach(function(el) {
         el.textContent = el.getAttribute('data-period-' + mode);
+      });
+      document.querySelectorAll('.plan-alt').forEach(function(el) {
+        el.textContent = el.getAttribute('data-alt-' + mode);
       });
     }
 
